@@ -95,7 +95,7 @@ begin
         -------------------------------------------------------------------
         -- Wait for MD5 FSM to complete
         -------------------------------------------------------------------
-        wait for 200000000 ns;
+        wait for 150000000 ns;
         -------------------------------------------------------------------
         -- Print the resulting hash
         -------------------------------------------------------------------
@@ -104,7 +104,7 @@ begin
         report "Hash  = " & to_hstring(hash_output);
         report "==========================";
 
-        assert false report "Simulation finished, stopping now" severity failure;
+        assert false report "Simulation finished, stopping now." severity failure;
     end process;
 
 end sim;

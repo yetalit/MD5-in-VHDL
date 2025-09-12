@@ -200,6 +200,7 @@ begin
 					B <= rotate_left(
 					((B and C) or ((not B) and D)) + A +
 					reverse_byte(data_padded(fromIndex(word_index, 1, 0) downto fromIndex(word_index, 1, 0)-31)) + K(word_index), R(word_index)) + B;
+					data_padded(fromIndex(word_index, 1, 0) downto fromIndex(word_index, 1, 0)-31) <= reverse_byte(data_padded(fromIndex(word_index, 1, 0) downto fromIndex(word_index, 1, 0)-31));
 					word_index <= word_index + 1;
 					if word_index = 15 then
 						state <= STEP2;
@@ -210,7 +211,7 @@ begin
 					D <= C;
 					B <= rotate_left(
 					((D and B) or ((not D) and C)) + A +
-					reverse_byte(data_padded(fromIndex(word_index, 5, 1) downto fromIndex(word_index, 5, 1)-31)) + K(word_index), R(word_index)) + B;
+					(data_padded(fromIndex(word_index, 5, 1) downto fromIndex(word_index, 5, 1)-31)) + K(word_index), R(word_index)) + B;
 					word_index <= word_index + 1;
 					if word_index = 31 then
 						state <= STEP3;
@@ -221,7 +222,7 @@ begin
 					D <= C;
 					B <= rotate_left(
 					(B xor C xor D) + A +
-					reverse_byte(data_padded(fromIndex(word_index, 3, 5) downto fromIndex(word_index, 3, 5)-31)) + K(word_index), R(word_index)) + B;
+					(data_padded(fromIndex(word_index, 3, 5) downto fromIndex(word_index, 3, 5)-31)) + K(word_index), R(word_index)) + B;
 					word_index <= word_index + 1;
 					if word_index = 47 then
 						state <= STEP4;
@@ -232,7 +233,7 @@ begin
 					D <= C;
 					B <= rotate_left(
 					(C xor (B or not D)) + A +
-					reverse_byte(data_padded(fromIndex(word_index, 7, 0) downto fromIndex(word_index, 7, 0)-31)) + K(word_index), R(word_index)) + B;
+					(data_padded(fromIndex(word_index, 7, 0) downto fromIndex(word_index, 7, 0)-31)) + K(word_index), R(word_index)) + B;
 					word_index <= word_index + 1;
 					if word_index = 63 then
 						state <= DONE;
