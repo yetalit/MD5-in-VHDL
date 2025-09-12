@@ -3,7 +3,7 @@ Implementation of MD5 hash algorithm in VHDL for **inputs less than 448 bits** w
 
 ## Data Transfer
 Using 3 digital pins, input data can be sent to the FPGA board from an external circuit or a device like Arduino. For example:
-```
+```cpp
 const int readPin = 2;         // Pin for sending data
 const int pushBitPin = 3;      // Pin for push_bit signal
 const int readStartPin = 4;    // Pin for read_start signal
